@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Parking System - Account</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="/drivers">Drivers</a>
+        <a href="/vehicles">Vehicles</a>
+        <a href="/sessions">Sessions</a>
+        <a href="/account">Account</a>
+        <a href="/logout">Logout</a>
+    </nav>
+    <div class="container" style="max-width: 520px;">
+        {% if msg %}<p style="color:#a8385d; font-weight:bold;">{{ msg }}</p>{% endif %}
+        <h2>Welcome, {{ session.get('full_name') }} ({{ session.get('role') }})</h2>
+
+        <h3>Change Password</h3>
+        <form method="POST" action="/change-password" style="flex-direction:column;">
+            <input type="password" name="current_password" placeholder="Current Password" required>
+            <input type="password" name="new_password" placeholder="New Password" required minlength="6">
+            <button type="submit">Update Password</button>
+        </form>
+
+        {% if session.get('role') == 'Admin' %}
+        <h3 style="margin-top:28px;">Create Another Admin</h3>
+        <form method="POST" action="/create-admin" style="flex-direction:column;">
+            <input type="text" name="full_name" placeholder="Admin Full Name" required>
+            <input type="text" name="username" placeholder="Admin Username" required minlength="3">
+            <input type="password" name="password" placeholder="Admin Password" required minlength="6">
+            <button type="submit">Create Admin</button>
+        </form>
+        {% endif %}
+    </div>
+</body>
+</html>

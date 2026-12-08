@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Parking System - Drivers</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <nav>
+    <a href="/">Home</a>
+    <a href="/drivers">Drivers</a>
+    <a href="/vehicles">Vehicles</a>
+    <a href="/sessions">Sessions</a>
+    <a href="/account">Account</a>
+    <a href="/logout">Logout</a>
+        </nav>
+    </nav>
+    <div class="container">
+        <h2>Registered Drivers</h2>
+        <form method="POST" action="/drivers">
+    <input type="text" name="driver_name" placeholder="Driver Name" required minlength="3">
+    <input type="text" name="phone_num" placeholder="Phone (e.g. 01012345678)" required pattern="[0-9]{11}">
+    <button type="submit">Add Driver</button>
+</form>
+        <table>
+            <thead>
+                <tr>
+                    <th>Driver Name</th>
+                    <th>Phone Numbers</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for d in drivers %}
+                <tr>
+                    <td>{{ d.Driver_Name }}</td>
+                    <td>{{ d.PhoneNumbers or 'No phone' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Parking System - Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav><a href="/login">Parking System</a></nav>
+    <div class="container" style="max-width: 480px;">
+        {% if error %}<p style="color:#a8385d; font-weight:bold;">{{ error }}</p>{% endif %}
+        <h2>Login</h2>
+        <form method="POST" action="/login" style="flex-direction:column;">
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>
+
+        <h2 style="margin-top:28px;">Sign Up</h2>
+        <form method="POST" action="/signup" style="flex-direction:column;">
+            <input type="text" name="full_name" placeholder="Full Name" required>
+            <input type="text" name="username" placeholder="Choose Username" required minlength="3">
+            <input type="password" name="password" placeholder="Choose Password" required minlength="6">
+            <select name="role" required>
+                <option value="Driver">Driver</option>
+                <option value="Security">Security</option>
+                <option value="IT_Support">IT Support</option>
+                <option value="Manager">Manager</option>
+            </select>
+            <button type="submit">Create Account</button>
+        </form>
+    </div>
+</body>
+</html>
