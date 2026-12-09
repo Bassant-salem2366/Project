@@ -1,11 +1,10 @@
-
-IF DB_ID('ParkingSystemDB') IS NULL
+IF DB_ID('Parking_System') IS NULL
 BEGIN
-    CREATE DATABASE ParkingSystemDB;
+    CREATE DATABASE Parking_System;
 END;
 GO
 
-USE ParkingSystemDB;
+USE Parking_System;
 GO
 
 

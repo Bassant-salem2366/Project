@@ -1,0 +1,117 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Parking System - Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <a href="/sessions">Parking Sessions</a>
+        <a href="/manager">Manager</a>
+        <a href="/security">Security</a>
+        <a href="/static/maintenance.html">Maintenance</a>
+        <a href="/static/devices.html">Devices</a>
+        <a href="/static/reports.html">Reports</a>
+    </nav>
+
+    <div class="container">
+
+        <h2>Manager Operations</h2>
+
+        <h3>Parking Managers</h3>
+
+        <table>
+            <tr>
+                <th>Manager Name</th>
+                <th>Management Zone</th>
+            </tr>
+
+            {% for m in managers %}
+            <tr>
+                <td>{{ m.Manager_Name }}</td>
+                <td>{{ m.MangZone }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <hr>
+
+        <h3>Assign IT Support to a Parking Session</h3>
+
+        <form method="POST" action="/manager">
+
+            <label>Manager:</label>
+
+            <select name="manager_id" required>
+                <option value="">Select Manager</option>
+
+                {% for m in managers %}
+                <option value="{{ m.ManagerID }}">
+                    {{ m.Manager_Name }}
+                </option>
+                {% endfor %}
+
+            </select>
+
+            <label>IT Support:</label>
+
+            <select name="it_id" required>
+                <option value="">Select Employee</option>
+
+                {% for it in employees %}
+                <option value="{{ it.IT_ID }}">
+                    {{ it.IT_Name }}
+                </option>
+                {% endfor %}
+
+            </select>
+
+            <label>Parking Session:</label>
+
+            <select name="session_id" required>
+                <option value="">Select Session</option>
+
+                {% for s in parking_sessions %}
+                <option value="{{ s.SessionID }}">
+                    {{ s.NUM }} {{ s.Char }} - {{ s.Check_in }}
+                </option>
+                {% endfor %}
+
+            </select>
+
+            <button type="submit">Assign</button>
+
+        </form>
+
+        <hr>
+
+        <h3>Current Assignments</h3>
+
+        <table>
+            <tr>
+                <th>Manager</th>
+                <th>IT Support</th>
+                <th>Vehicle Plate</th>
+                <th>Check-In Time</th>
+            </tr>
+
+            {% for a in assignments %}
+            <tr>
+                <td>{{ a.Manager_Name }}</td>
+                <td>{{ a.IT_Name }}</td>
+                <td>{{ a.NUM }} {{ a.Char }}</td>
+                <td>{{ a.Check_in }}</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</body>
+</html>

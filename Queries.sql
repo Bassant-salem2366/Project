@@ -1,5 +1,5 @@
 
-USE ParkingSystemDB;
+USE Parking_System;
 GO
 
 INSERT INTO Users (Username, PasswordHash, FullName, Role)

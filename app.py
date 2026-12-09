@@ -1,4 +1,5 @@
 import hashlib
+import pyodbc
 from flask import Flask, render_template, request, redirect, session
 from db import get_connection
 
@@ -242,6 +243,144 @@ def checkout(session_id):
     conn.commit()
     conn.close()
     return redirect("/sessions")
+
+
+
+@app.route("/manager", methods=["GET", "POST"])
+def manager():
+
+    if "user_id" not in session:
+        return redirect("/login")
+
+    if session.get("role") not in ["Admin", "Manager"]:
+        return "Access denied", 403
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    if request.method == "POST":
+
+        manager_id = request.form.get("manager_id", type=int)
+        it_id = request.form.get("it_id", type=int)
+        session_id = request.form.get("session_id", type=int)
+
+        if None in (manager_id, it_id, session_id):
+            conn.close()
+            return "Invalid selection", 400
+
+        try:
+            cursor.execute("""
+                INSERT INTO MANAGE (ManagerID, IT_ID, SessionID)
+                VALUES (?, ?, ?)
+            """, (manager_id, it_id, session_id))
+
+            conn.commit()
+
+        except pyodbc.IntegrityError:
+            conn.rollback()
+            conn.close()
+            return "Assignment already exists or invalid selection", 400
+
+        conn.close()
+
+        return redirect("/manager")
+
+
+    cursor.execute("""
+        SELECT ManagerID, Manager_Name, MangZone
+        FROM MANAGER
+    """)
+    managers = cursor.fetchall()
+
+    cursor.execute("""
+        SELECT IT_ID, IT_Name
+        FROM IT_SUPPORT
+    """)
+    employees = cursor.fetchall()
+
+    cursor.execute("""
+        SELECT SessionID, NUM, Char, Check_in
+        FROM PARKING_SESSION
+    """)
+    parking_sessions = cursor.fetchall()
+
+    cursor.execute("""
+        SELECT m.Manager_Name,
+               it.IT_Name,
+               ps.NUM,
+               ps.Char,
+               ps.Check_in
+        FROM MANAGE mg
+        INNER JOIN MANAGER m
+            ON mg.ManagerID = m.ManagerID
+        INNER JOIN IT_SUPPORT it
+            ON mg.IT_ID = it.IT_ID
+        INNER JOIN PARKING_SESSION ps
+            ON mg.SessionID = ps.SessionID
+    """)
+    assignments = cursor.fetchall()
+
+    conn.close()
+
+    return render_template(
+        "manager.html",
+        managers=managers,
+        employees=employees,
+        parking_sessions=parking_sessions,
+        assignments=assignments
+    )
+
+@app.route("/security", methods=["GET", "POST"])
+def security():
+
+    if "user_id" not in session:
+        return redirect("/login")
+
+    if session.get("role") not in ["Admin", "Manager", "Security"]:
+        return "Access denied", 403
+
+    if request.method == "POST":
+        if session.get("role") not in ["Admin", "Manager"]:
+            return "Access denied", 403
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    if request.method == "POST":
+
+        cursor.execute("""
+            UPDATE SECURITY
+            SET Security_sec = ?, [Day] = ?, [Time] = ?
+            WHERE Security_ID = ?
+        """, (
+            request.form["section"],
+            request.form["day"],
+            request.form["time"],
+            request.form["security_id"]
+        ))
+
+        conn.commit()
+        conn.close()
+        return redirect("/security")
+
+    cursor.execute("SELECT * FROM SECURITY")
+    officers = cursor.fetchall()
+
+    cursor.execute("""
+        SELECT s.Security_Name, g.NUM, g.[Char],
+               d.Device_Kind
+        FROM GUARD g
+        INNER JOIN SECURITY s ON g.Security_ID = s.Security_ID
+        INNER JOIN DEVICE d ON g.DeviceID = d.DeviceID
+    """)
+
+    assignments = cursor.fetchall()
+
+    conn.close()
+
+    return render_template("security.html",
+                           officers=officers,
+                           assignments=assignments)
 
 if __name__ == "__main__":
     app.run(debug=True)
