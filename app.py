@@ -36,16 +36,21 @@ def login():
 def signup():
     conn = get_connection()
     cursor = conn.cursor()
-    cursor.execute(
-        "INSERT INTO Users (Username, PasswordHash, FullName, Role) VALUES (?, ?, ?, ?)",
-        (
-            request.form["username"].strip(),
-            hash_pw(request.form["password"]),
-            request.form["full_name"].strip(),
-            request.form["role"],
-        ),
-    )
-    conn.commit()
+    try:
+        cursor.execute(
+            "INSERT INTO Users (Username, PasswordHash, FullName, Role) VALUES (?, ?, ?, ?)",
+            (
+                request.form["username"].strip(),
+                hash_pw(request.form["password"]),
+                request.form["full_name"].strip(),
+                request.form["role"],
+            ),
+        )
+        conn.commit()
+    except pyodbc.IntegrityError:
+        conn.rollback()
+        conn.close()
+        return render_template("login.html", error="Username already exists. Please choose another.")
     conn.close()
     return render_template("login.html", error="Account created! Please log in.")
 
