@@ -1,13 +1,84 @@
-body { font-family: Arial, sans-serif; margin: 0; background: #fdf5f7; color: #222; }
-nav { background: #a8385d; padding: 14px 24px; }
-nav a { color: #fff; text-decoration: none; margin-right: 18px; font-weight: bold; }
-nav a:hover { text-decoration: underline; }
-.container { max-width: 960px; margin: 28px auto; background: #fff; padding: 24px; border-radius: 8px; box-shadow: 0 2px 6px rgba(168, 56, 93, 0.12); }
-form { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
-input, select { padding: 8px 10px; border: 1px solid #d9a7b8; border-radius: 4px; }
-input:focus, select:focus { outline: none; border-color: #a8385d; }
-button { padding: 8px 16px; background: #a8385d; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
-button:hover { background: #8c2c4c; }
-table { width: 100%; border-collapse: collapse; margin-top: 16px; }
-th, td { border: 1px solid #e4b8c6; padding: 10px; text-align: left; }
-th { background: #a8385d; color: #fff; }
+
+body {
+    background-color: #f1f5f9;
+    font-family: Arial;
+    color: #102640;
+    margin: 0;
+}
+
+nav {
+    background-color: #102640;
+    padding: 20px;
+}
+
+nav a {
+    color: white;
+    margin-right: 20px;
+    text-decoration: none;
+}
+
+.container {
+    background-color: white;
+    width: 90%;
+    margin: 30px auto;
+    padding: 20px;
+    border: 1px solid lightgray;
+    border-radius: 8px;
+}
+
+h1, h2, h3 {
+    color: #102640;
+}
+
+form {
+    margin-bottom: 20px;
+}
+
+input, select {
+    padding: 10px;
+    margin: 5px;
+    border: 1px solid gray;
+    border-radius: 4px;
+}
+
+button {
+    background-color: #102640;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid lightgray;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #102640;
+    color: white;
+}
+
+.auth-form input, .auth-form select {
+    display: block;
+    width: 90%;
+    margin: 10px 0;
+}
+
+.available {
+    color: green;
+}
+
+.occupied {
+    color: red;
+}
+
+.error-message {
+    color: red;
+}
