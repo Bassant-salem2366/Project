@@ -1,57 +1,103 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <title>Parking System - Vehicles</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
+
     <nav>
         <a href="/">Home</a>
         <a href="/drivers">Drivers</a>
         <a href="/vehicles">Vehicles</a>
+        <a href="/sessions">Sessions</a>
+        <a href="/account">Account</a>
+        <a href="/logout">Logout</a>
     </nav>
+
     <div class="container">
-        <h2>Registered Vehicles</h2>
+
+        <h2>Vehicle Management</h2>
+
+        <h3>Add New Vehicle</h3>
+
         <form method="POST" action="/vehicles">
-            <input type="number" name="num" placeholder="Plate Numbers (e.g. 1234)" required min="1">
-            <input type="text" name="char" placeholder="Plate Letters (e.g. ABC)" required maxlength="10">
-            <input type="text" name="type" placeholder="Type (Sedan, SUV...)" required>
-            <input type="text" name="color" placeholder="Color" required>
-            <input type="text" name="modle" placeholder="Model (e.g. Corolla)" required>
+
+            <label>Plate Numbers:</label>
+            <input type="number" name="num"
+                   required min="1" placeholder="1234">
+
+            <label>Plate Letters:</label>
+            <input type="text" name="char"
+                   required maxlength="10" placeholder="ABC">
+
+            <label>Vehicle Type:</label>
+            <input type="text" name="type"
+                   required placeholder="Sedan">
+
+            <label>Color:</label>
+            <input type="text" name="color"
+                   required placeholder="Black">
+
+            <label>Model:</label>
+            <input type="text" name="modle"
+                   required placeholder="Corolla">
+
+            <label>Owner:</label>
+
             <select name="driver_id" required>
-                <option value="">-- Select Owner --</option>
+
+                <option value="">Select Owner</option>
+
                 {% for d in drivers %}
-                <option value="{{ d.Driver_ID }}">{{ d.Driver_Name }}</option>
+
+                <option value="{{ d.Driver_ID }}">
+                    {{ d.Driver_Name }}
+                </option>
+
                 {% endfor %}
+
             </select>
+
             <button type="submit">Add Vehicle</button>
+
         </form>
 
+        <hr>
+
+        <h3>Registered Vehicles</h3>
+
         <table>
-            <thead>
-                <tr>
-                    <th>Plate</th>
-                    <th>Type</th>
-                    <th>Color</th>
-                    <th>Model</th>
-                    <th>Owner</th>
-                    <th>Current Spot</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for v in vehicles %}
-                <tr>
-                    <td>{{ v.PlateNumber }}</td>
-                    <td>{{ v.Type }}</td>
-                    <td>{{ v.color }}</td>
-                    <td>{{ v.modle }}</td>
-                    <td>{{ v.Driver_Name }}</td>
-                    <td>{{ v.Spot_Num or 'Not parked' }}</td>
-                </tr>
-                {% endfor %}
-            </tbody>
+
+            <tr>
+                <th>Plate Number</th>
+                <th>Type</th>
+                <th>Color</th>
+                <th>Model</th>
+                <th>Owner</th>
+                <th>Current Spot</th>
+            </tr>
+
+            {% for v in vehicles %}
+
+            <tr>
+                <td>{{ v.PlateNumber }}</td>
+                <td>{{ v.Type }}</td>
+                <td>{{ v.color }}</td>
+                <td>{{ v.modle }}</td>
+                <td>{{ v.Driver_Name }}</td>
+                <td>{{ v.Spot_Num or 'Not parked' }}</td>
+            </tr>
+
+            {% endfor %}
+
         </table>
+
     </div>
+
 </body>
 </html>

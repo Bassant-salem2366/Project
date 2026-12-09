@@ -1,91 +1,170 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <title>Parking System - Sessions</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
+
     <nav>
         <a href="/">Home</a>
         <a href="/drivers">Drivers</a>
         <a href="/vehicles">Vehicles</a>
         <a href="/sessions">Sessions</a>
+        <a href="/account">Account</a>
+        <a href="/logout">Logout</a>
     </nav>
+
     <div class="container">
+
+        <h2>Parking Availability</h2>
+
+        <table>
+            <tr>
+                <th>Spot Number</th>
+                <th>Location</th>
+                <th>Status</th>
+            </tr>
+
+            {% for sp in spots %}
+
+            <tr>
+                <td>{{ sp.Spot_Num }}</td>
+                <td>{{ sp.Spot_Location }}</td>
+                <td class="available">Available</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        {% if not spots %}
+            <p>No available parking spots.</p>
+        {% endif %}
+
+        <hr>
+
         <h2>Vehicle Check-In</h2>
+
         <form method="POST" action="/checkin">
+
+            <label>Vehicle:</label>
+
             <select name="plate" required>
-                <option value="">-- Select Vehicle --</option>
+
+                <option value="">Select Vehicle</option>
+
                 {% for v in unparked %}
-                <option value="{{ v.NUM }}|{{ v.Char }}">{{ v.NUM }} {{ v.Char }} — {{ v.Driver_Name }}</option>
+
+                <option value="{{ v.NUM }}|{{ v.Char }}">
+                    {{ v.NUM }} {{ v.Char }} - {{ v.Driver_Name }}
+                </option>
+
                 {% endfor %}
+
             </select>
+
+            <label>Parking Spot:</label>
+
             <select name="spot_num" required>
-                <option value="">-- Select Available Spot --</option>
+
+                <option value="">Select Available Spot</option>
+
                 {% for sp in spots %}
-                <option value="{{ sp.Spot_Num }}">{{ sp.Spot_Num }} ({{ sp.Spot_Location }})</option>
+
+                <option value="{{ sp.Spot_Num }}">
+                    {{ sp.Spot_Num }} - {{ sp.Spot_Location }}
+                </option>
+
                 {% endfor %}
+
             </select>
-            <input type="number" name="rate" value="20" min="1" step="0.5" placeholder="Rate/hr" required>
+
+            <label>Hourly Rate:</label>
+
+            <input type="number" name="rate"
+                   value="20" min="1" step="0.5" required>
+
             <button type="submit">Check In</button>
+
         </form>
 
+        <hr>
+
         <h2>Active Parking Sessions</h2>
+
         <table>
-            <thead>
-                <tr>
-                    <th>Plate</th>
-                    <th>Driver</th>
-                    <th>Spot</th>
-                    <th>Check-In Time</th>
-                    <th>Rate/hr</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for s in active %}
-                <tr>
-                    <td>{{ s.PlateNumber }}</td>
-                    <td>{{ s.Driver_Name }}</td>
-                    <td>{{ s.Spot_Num }} ({{ s.Spot_Location }})</td>
-                    <td>{{ s.Check_in }}</td>
-                    <td>{{ s.rate }}</td>
-                    <td>
-                        <form method="POST" action="/checkout/{{ s.SessionID }}" style="margin:0;">
-                            <button type="submit">Check Out</button>
-                        </form>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
+
+            <tr>
+                <th>Plate Number</th>
+                <th>Driver</th>
+                <th>Parking Spot</th>
+                <th>Check-In Time</th>
+                <th>Hourly Rate</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+
+            {% for s in active %}
+
+            <tr>
+                <td>{{ s.PlateNumber }}</td>
+                <td>{{ s.Driver_Name }}</td>
+                <td>{{ s.Spot_Num }} - {{ s.Spot_Location }}</td>
+                <td>{{ s.Check_in }}</td>
+                <td>{{ s.rate }}</td>
+                <td class="occupied">Occupied</td>
+
+                <td>
+                    <form method="POST"
+                          action="/checkout/{{ s.SessionID }}"
+                          style="margin: 0;">
+
+                        <button type="submit">Check Out</button>
+
+                    </form>
+                </td>
+            </tr>
+
+            {% endfor %}
+
         </table>
 
-        <h2 style="margin-top:32px;">Completed Sessions</h2>
+        <hr>
+
+        <h2>Completed Sessions</h2>
+
         <table>
-            <thead>
-                <tr>
-                    <th>Plate</th>
-                    <th>Driver</th>
-                    <th>Check-In</th>
-                    <th>Check-Out</th>
-                    <th>Hours</th>
-                    <th>Total Fee</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for c in completed %}
-                <tr>
-                    <td>{{ c.PlateNumber }}</td>
-                    <td>{{ c.Driver_Name }}</td>
-                    <td>{{ c.Check_in }}</td>
-                    <td>{{ c.Check_out }}</td>
-                    <td>{{ c.Duration }}</td>
-                    <td>{{ c.TotalFee }}</td>
-                </tr>
-                {% endfor %}
-            </tbody>
+
+            <tr>
+                <th>Plate Number</th>
+                <th>Driver</th>
+                <th>Check-In</th>
+                <th>Check-Out</th>
+                <th>Duration (Hours)</th>
+                <th>Total Fee</th>
+            </tr>
+
+            {% for c in completed %}
+
+            <tr>
+                <td>{{ c.PlateNumber }}</td>
+                <td>{{ c.Driver_Name }}</td>
+                <td>{{ c.Check_in }}</td>
+                <td>{{ c.Check_out }}</td>
+                <td>{{ c.Duration }}</td>
+                <td>{{ c.TotalFee }}</td>
+            </tr>
+
+            {% endfor %}
+
         </table>
+
     </div>
+
 </body>
 </html>

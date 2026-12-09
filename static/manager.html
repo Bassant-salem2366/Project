@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Parking System - Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <a href="/sessions">Sessions</a>
+        <a href="manager.html">Manager</a>
+        <a href="security.html">Security</a>
+        <nav>
+        <a href="/sessions">Parking Sessions</a>
+        <a href="manager.html">Manager</a>
+        <a href="security.html">Security</a>
+        <a href="maintenance.html">Maintenance</a>
+        <a href="devices.html">Devices</a>
+        <a href="reports.html">Reports</a>
+    </nav>
+    </nav>
+
+    <div class="container">
+
+        <h2>Manager Operations</h2>
+
+
+
+        <p>Sample data - GUI preview only.</p>
+
+        <h3>Parking Managers</h3>
+
+        <table>
+            <tr>
+                <th>Manager Name</th>
+                <th>Management Zone</th>
+            </tr>
+
+            <tr>
+                <td>Ahmed Mansour</td>
+                <td>Zone A</td>
+            </tr>
+
+            <tr>
+                <td>Mohamed Hassan</td>
+                <td>Zone B</td>
+            </tr>
+        </table>
+
+        <hr>
+
+        <h3>Assign IT Support to a Parking Session</h3>
+
+        <form method="GET" action="manager.html">
+
+            <label>Manager:</label>
+            <select required>
+                <option value="">Select Manager</option>
+                <option>Ahmed Mansour</option>
+                <option>Mohamed Hassan</option>
+            </select>
+
+            <label>IT Support:</label>
+            <select required>
+                <option value="">Select Employee</option>
+                <option>Sara Nabil</option>
+                <option>Omar Ali</option>
+            </select>
+
+            <label>Parking Session:</label>
+            <select required>
+                <option value="">Select Session</option>
+                <option>1234 ABC - 09:00 AM</option>
+                <option>5678 XYZ - 10:30 AM</option>
+            </select>
+
+            <button type="submit">Assign</button>
+
+        </form>
+
+        <hr>
+
+        <h3>Current Assignments</h3>
+
+        <table>
+            <tr>
+                <th>Manager</th>
+                <th>IT Support</th>
+                <th>Vehicle Plate</th>
+                <th>Check-In Time</th>
+            </tr>
+
+            <tr>
+                <td>Ahmed Mansour</td>
+                <td>Sara Nabil</td>
+                <td>1234 ABC</td>
+                <td>09:00 AM</td>
+            </tr>
+        </table>
+
+    </div>
+
+</body>
+</html>
