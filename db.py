@@ -8,7 +8,7 @@ def get_connection():
     conn_str = (
         f"DRIVER={{{driver}}};"
         r"SERVER=(localdb)\MSSQLLocalDB;"
-        "DATABASE=ParkingSystemDB;"
+        "DATABASE=Parking_System;"
         "Trusted_Connection=yes;"
         "TrustServerCertificate=yes;"
     )

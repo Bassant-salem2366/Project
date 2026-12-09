@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Parking System - Security</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <a href="/sessions">Parking Sessions</a>
+        <a href="/manager">Manager</a>
+        <a href="/security">Security</a>
+        <a href="/static/maintenance.html">Maintenance</a>
+        <a href="/static/devices.html">Devices</a>
+        <a href="/static/reports.html">Reports</a>
+    </nav>
+
+    <div class="container">
+
+        <h2>Security Management</h2>
+
+        {% if session.get('role') in ['Admin', 'Manager'] %}
+
+        <h3>Assign Security Shift</h3>
+
+        <form method="POST" action="/security">
+
+            <label>Security Officer:</label>
+            <select name="security_id" required>
+                <option value="">Select Officer</option>
+
+                {% for s in officers %}
+                <option value="{{ s.Security_ID }}">
+                    {{ s.Security_Name }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <label>Section:</label>
+            <input type="text" name="section" required>
+
+            <label>Day:</label>
+            <input type="text" name="day" required>
+
+            <label>Time:</label>
+            <input type="time" name="time" required>
+
+            <button type="submit">Assign Shift</button>
+
+        </form>
+
+        {% endif %}
+
+        <hr>
+
+        <h3>Security Shift Schedule</h3>
+
+        <table>
+            <tr>
+                <th>Security Name</th>
+                <th>Section</th>
+                <th>Day</th>
+                <th>Time</th>
+            </tr>
+
+            {% for s in officers %}
+            <tr>
+                <td>{{ s.Security_Name }}</td>
+                <td>{{ s.Security_sec }}</td>
+                <td>{{ s.Day }}</td>
+                <td>{{ s.Time }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <hr>
+
+        <h3>Guard Assignments</h3>
+
+        <table>
+            <tr>
+                <th>Security Officer</th>
+                <th>Vehicle Plate</th>
+                <th>Device</th>
+            </tr>
+
+            {% for a in assignments %}
+            <tr>
+                <td>{{ a.Security_Name }}</td>
+                <td>{{ a.NUM }} {{ a.Char }}</td>
+                <td>{{ a.Device_Kind }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+    </div>
+
+</body>
+</html>
