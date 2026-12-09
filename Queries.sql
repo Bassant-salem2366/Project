@@ -36,7 +36,7 @@ WHERE d.Driver_Name LIKE '%' + @SearchName + '%';
 INSERT INTO DRIVER (Driver_ID, Driver_Name)
 VALUES (@Driver_ID, @Driver_Name);
 
-INSERT INTO DRIVER_PHONE (Driver_ID, Phone_Num)
+
 
 INSERT INTO DRIVER_PHONE (Driver_ID, Phone_Num)
 VALUES (@Driver_ID, @Phone_Num);
