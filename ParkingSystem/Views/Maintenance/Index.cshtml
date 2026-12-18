@@ -1,0 +1,181 @@
+@model ParkingSystem.Models.MaintenanceViewModel
+
+@{
+    ViewData["Title"] = "IT Maintenance";
+
+    bool databaseAvailable = ViewBag.DatabaseError == null;
+
+    bool canAssign = databaseAvailable
+        && ParkingSystem.Security.ParkingPermissions.CanAssignMaintenance(User)
+        && Model.EmployeeOptions.Any()
+        && Model.DeviceOptions.Any();
+}
+
+<div class="container mt-4">
+
+    <h1>IT Maintenance</h1>
+
+    @if (ViewBag.DatabaseError != null)
+    {
+        <div class="alert alert-danger">
+            @ViewBag.DatabaseError
+        </div>
+    }
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <!-- IT Support Team -->
+
+    <h3 class="mt-4">IT Support Team</h3>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Employee ID</th>
+                    <th>Employee Name</th>
+                    <th>Specialization</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var employee in Model.Employees)
+                {
+                    <tr>
+                        <td>@employee.ITID</td>
+                        <td>@employee.ITName</td>
+                        <td>@employee.Specialization</td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    @if (databaseAvailable && !Model.Employees.Any())
+    {
+        <p>No IT employees found.</p>
+    }
+
+    <!-- Assign Maintenance -->
+
+    <h3 class="mt-4">Assign Device Maintenance</h3>
+
+    @if (User.Identity?.IsAuthenticated != true)
+    {
+        <p class="text-muted">
+            Sign in to assign maintenance.
+        </p>
+    }
+
+    <form asp-controller="Maintenance"
+          asp-action="Assign"
+          asp-antiforgery="true"
+          method="post">
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger"></div>
+
+        <fieldset disabled="@(!canAssign)">
+
+            <div class="mb-3">
+
+                <label asp-for="Assignment.ITID"
+                       class="form-label">
+                    IT Employee
+                </label>
+
+                <select asp-for="Assignment.ITID"
+                        asp-items="Model.EmployeeOptions"
+                        class="form-select">
+
+                    <option value="">Select Employee</option>
+
+                </select>
+
+                <span asp-validation-for="Assignment.ITID"
+                      class="text-danger"></span>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label asp-for="Assignment.DeviceID"
+                       class="form-label">
+                    Device
+                </label>
+
+                <select asp-for="Assignment.DeviceID"
+                        asp-items="Model.DeviceOptions"
+                        class="form-select">
+
+                    <option value="">Select Device</option>
+
+                </select>
+
+                <span asp-validation-for="Assignment.DeviceID"
+                      class="text-danger"></span>
+
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Assign Maintenance
+            </button>
+
+        </fieldset>
+
+    </form>
+
+    <!-- Maintenance Assignments -->
+
+    <h3 class="mt-5">Maintenance Assignments</h3>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>IT Employee</th>
+                    <th>Specialization</th>
+                    <th>Device ID</th>
+                    <th>Device Kind</th>
+                    <th>Device Location</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var item in Model.Assignments)
+                {
+                    <tr>
+                        <td>@item.ITName</td>
+                        <td>@item.Specialization</td>
+                        <td>@item.DeviceID</td>
+                        <td>@item.DeviceKind</td>
+                        <td>@item.DeviceSpot</td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    @if (databaseAvailable && !Model.Assignments.Any())
+    {
+        <p>No maintenance assignments found.</p>
+    }
+
+</div>

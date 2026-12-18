@@ -1,0 +1,251 @@
+@model ParkingSystem.Models.ReportViewModel
+
+@{
+    ViewData["Title"] = "Parking System Reports";
+
+    bool databaseAvailable = ViewBag.DatabaseError == null;
+
+    string DisplayCount(int value) =>
+        databaseAvailable ? value.ToString() : "—";
+}
+
+<div class="container mt-4">
+
+    <h1>Parking System Reports</h1>
+
+    @if (ViewBag.DatabaseError != null)
+    {
+        <div class="alert alert-danger">
+            @ViewBag.DatabaseError
+        </div>
+    }
+
+    <!-- Statistical Reports -->
+
+    <h3 class="mt-4">Statistical Reports</h3>
+
+    <h4 class="mt-3">Parking Occupancy by Zone / Location</h4>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Zone / Location</th>
+                    <th>Total Spots</th>
+                    <th>Available</th>
+                    <th>Occupied</th>
+                    <th>Other</th>
+                    <th>Occupancy Rate</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var zone in Model.OccupancyByZone)
+                {
+                    <tr>
+                        <td>@zone.Zone</td>
+                        <td>@zone.TotalSpots</td>
+                        <td class="text-success">@zone.AvailableSpots</td>
+                        <td class="text-danger">@zone.OccupiedSpots</td>
+                        <td>@zone.OtherSpots</td>
+                        <td>@(zone.OccupancyRate.ToString("F2"))%</td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    @if (databaseAvailable && !Model.OccupancyByZone.Any())
+    {
+        <p>No parking spots found.</p>
+    }
+
+    <h4 class="mt-4">Completed Parking Sessions</h4>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Session ID</th>
+                    <th>Vehicle Plate</th>
+                    <th>Driver Name</th>
+                    <th>Duration (Hours)</th>
+                    <th>Hourly Rate (EGP)</th>
+                    <th>Total Fee (EGP)</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var session in Model.Sessions)
+                {
+                    <tr>
+                        <td>@session.SessionID</td>
+                        <td>@session.PlateNumber</td>
+                        <td>@session.DriverName</td>
+                        <td>@(session.DurationHours?.ToString("F2") ?? "—")</td>
+                        <td>@(session.HourlyRate?.ToString("F2") ?? "—")</td>
+                        <td>@(session.TotalFee?.ToString("F2") ?? "—")</td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    @if (databaseAvailable && !Model.Sessions.Any())
+    {
+        <p>No completed parking sessions found.</p>
+    }
+
+    <!-- Financial Reports -->
+
+    <h3 class="mt-5">Financial Reports</h3>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Total Completed Sessions</th>
+                    <th>Average Duration (Hours)</th>
+                    <th>Total Calculated Revenue (EGP)</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>@DisplayCount(Model.CompletedSessionCount)</td>
+
+                    <td>
+                        @(databaseAvailable
+                            ? Model.AverageDuration?.ToString("F2") ?? "N/A"
+                            : "—")
+                    </td>
+
+                    <td>
+                        @(databaseAvailable
+                            ? Model.TotalRevenue.ToString("F2")
+                            : "—")
+                    </td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+    @if (databaseAvailable)
+    {
+        <p class="text-muted">
+            Revenue represents calculated parking fees,
+            not confirmed payments.
+        </p>
+
+        @if (Model.UnpricedSessions > 0)
+        {
+            <div class="alert alert-warning">
+                @Model.UnpricedSessions completed session(s)
+                have missing fee information.
+            </div>
+        }
+    }
+
+    <!-- Managerial Reports -->
+
+    <h3 class="mt-5">Managerial Reports</h3>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>System Information</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Registered Drivers</td>
+                    <td>@DisplayCount(Model.RegisteredDrivers)</td>
+                </tr>
+
+                <tr>
+                    <td>Registered Vehicles</td>
+                    <td>@DisplayCount(Model.RegisteredVehicles)</td>
+                </tr>
+
+                <tr>
+                    <td>Total Parking Spots</td>
+                    <td>@DisplayCount(Model.TotalSpots)</td>
+                </tr>
+
+                <tr>
+                    <td>Available Parking Spots</td>
+                    <td class="text-success">
+                        @DisplayCount(Model.AvailableSpots)
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Occupied Parking Spots</td>
+                    <td class="text-danger">
+                        @DisplayCount(Model.OccupiedSpots)
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Other Parking Spot Statuses</td>
+                    <td>@DisplayCount(Model.OtherSpots)</td>
+                </tr>
+
+                <tr>
+                    <td>Overall Occupancy Rate</td>
+                    <td>
+                        @(databaseAvailable && Model.TotalSpots > 0
+                            ? Model.OverallOccupancyRate.ToString("F2") + "%"
+                            : "—")
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Security Officers</td>
+                    <td>@DisplayCount(Model.SecurityOfficers)</td>
+                </tr>
+
+                <tr>
+                    <td>IT Support Employees</td>
+                    <td>@DisplayCount(Model.ITSupportEmployees)</td>
+                </tr>
+
+                <tr>
+                    <td>Registered Devices</td>
+                    <td>@DisplayCount(Model.RegisteredDevices)</td>
+                </tr>
+
+                <tr>
+                    <td>Parking Managers</td>
+                    <td>@DisplayCount(Model.ParkingManagers)</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

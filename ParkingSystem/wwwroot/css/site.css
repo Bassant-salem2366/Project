@@ -1,31 +1,154 @@
-html {
-  font-size: 14px;
-}
-
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
+/* General Layout */
 
 html {
-  position: relative;
-  min-height: 100%;
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
 }
 
 body {
-  margin-bottom: 60px;
+    background-color: #f1f5f9;
+    font-family: Arial, sans-serif;
+    color: #102640;
+    margin-bottom: 60px;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+/* Navigation */
+
+.parking-navbar {
+    background-color: #102640;
+    padding: 15px;
+}
+
+.parking-navbar .navbar-brand {
+    color: white;
+    font-weight: bold;
+    font-size: 22px;
+}
+
+.parking-navbar .nav-link {
+    color: white;
+    margin-right: 12px;
+}
+
+.parking-navbar .nav-link:hover {
+    color: #93c5fd;
+}
+
+/* Main Content */
+
+main > .container {
+    background-color: white;
+    padding: 25px;
+    border: 1px solid #d5dde6;
+    border-radius: 10px;
+}
+
+/* Headings */
+
+h1, h2, h3, h4 {
+    color: #102640;
+}
+
+/* Tables */
+
+.table {
+    --bs-table-border-color: #d5dde6;
+}
+
+.table-dark {
+    --bs-table-bg: #102640;
+    --bs-table-color: #ffffff;
+}
+
+.table th,
+.table td {
+    padding: 12px;
+    vertical-align: middle;
+}
+
+/* Forms */
+
+.form-select,
+.form-control {
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.form-label {
+    font-weight: 500;
+    color: #102640;
+}
+
+/* Buttons */
+
+.btn-primary {
+    --bs-btn-bg: #102640;
+    --bs-btn-border-color: #102640;
+    --bs-btn-hover-bg: #1d4165;
+    --bs-btn-hover-border-color: #1d4165;
+    --bs-btn-active-bg: #1d4165;
+    --bs-btn-active-border-color: #1d4165;
+}
+
+/* Focus */
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus,
+.form-select:focus {
+    box-shadow: 0 0 0 0.1rem white,
+                0 0 0 0.25rem #258cfb;
+}
+
+.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
+    color: var(--bs-secondary-color);
+    text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
+    text-align: start;
+}
+
+/* Status Colors */
+
+.available {
+    color: green;
+}
+
+.occupied {
+    color: red;
+}
+
+.error-message {
+    color: red;
+}
+
+/* Footer */
+
+footer {
+    background-color: white;
+}
+
+/* Responsive Design */
+
+@media (max-width: 576px) {
+
+    main > .container {
+        padding: 15px;
+    }
+
+    .parking-navbar .navbar-brand {
+        font-size: 18px;
+    }
 }
