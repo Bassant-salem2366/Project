@@ -1,0 +1,93 @@
+﻿@model ParkingSystem.Models.SecurityViewModel
+@{
+    ViewData["Title"] = "Security Management";
+}
+
+<div class="container">
+    @if (TempData["Error"] != null)
+    {
+        <p class="error-message">@TempData["Error"]</p>
+    }
+    @if (TempData["Success"] != null)
+    {
+        <p class="available">@TempData["Success"]</p>
+    }
+
+    <h2>Security Management</h2>
+
+    @if (Model.CanEdit)
+    {
+        <h3>Assign Security Shift</h3>
+        <form asp-controller="Security" asp-action="UpdateShift" method="post">
+            @Html.AntiForgeryToken()
+
+            <label>Security Officer:</label>
+            <select name="securityId" required>
+                <option value="">Select Officer</option>
+                @foreach (var s in Model.Officers)
+                {
+                    <option value="@s.Security_ID">@s.Security_Name</option>
+                }
+            </select>
+
+            <label>Section:</label>
+            <input type="text" name="section" maxlength="50" required />
+
+            <label>Day:</label>
+            <select name="day" required>
+                <option value="">Select Day</option>
+                <option>Saturday</option>
+                <option>Sunday</option>
+                <option>Monday</option>
+                <option>Tuesday</option>
+                <option>Wednesday</option>
+                <option>Thursday</option>
+                <option>Friday</option>
+            </select>
+
+            <label>Time:</label>
+            <input type="time" name="time" required />
+
+            <button type="submit">Assign Shift</button>
+        </form>
+        <hr />
+    }
+
+    <h3>Security Shift Schedule</h3>
+    <table>
+        <tr>
+            <th>Security Name</th>
+            <th>Section</th>
+            <th>Day</th>
+            <th>Time</th>
+        </tr>
+        @foreach (var s in Model.Officers)
+        {
+            <tr>
+                <td>@s.Security_Name</td>
+                <td>@s.Security_sec</td>
+                <td>@s.Day</td>
+                <td>@s.Time.ToString(@"hh\:mm")</td>
+            </tr>
+        }
+    </table>
+
+    <hr />
+
+    <h3>Guard Assignments</h3>
+    <table>
+        <tr>
+            <th>Security Officer</th>
+            <th>Vehicle Plate</th>
+            <th>Device</th>
+        </tr>
+        @foreach (var a in Model.Assignments)
+        {
+            <tr>
+                <td>@a.Security_Name</td>
+                <td>@a.NUM @a.Char</td>
+                <td>@a.Device_Kind</td>
+            </tr>
+        }
+    </table>
+</div>

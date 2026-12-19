@@ -1,0 +1,99 @@
+﻿@model ParkingSystem.Models.ManagerViewModel
+@{
+    ViewData["Title"] = "Manager Operations";
+}
+
+<div class="container">
+    @if (TempData["Error"] != null)
+    {
+        <p class="error-message">@TempData["Error"]</p>
+    }
+    @if (TempData["Success"] != null)
+    {
+        <p class="available">@TempData["Success"]</p>
+    }
+
+    <h2>Manager Operations</h2>
+
+    <h3>Parking Managers</h3>
+    <table>
+        <tr>
+            <th>Manager Name</th>
+            <th>Management Zone</th>
+        </tr>
+        @foreach (var m in Model.Managers)
+        {
+            <tr>
+                <td>@m.Manager_Name</td>
+                <td>@m.MangZone</td>
+            </tr>
+        }
+    </table>
+
+    <hr />
+
+    <h3>Assign IT Support to a Parking Session</h3>
+    <form asp-controller="Manager" asp-action="Assign" method="post">
+        @Html.AntiForgeryToken()
+
+        <label>Manager:</label>
+        <select name="managerId" required>
+            <option value="">Select Manager</option>
+            @foreach (var m in Model.Managers)
+            {
+                <option value="@m.ManagerID">@m.Manager_Name</option>
+            }
+        </select>
+
+        <label>IT Support:</label>
+        <select name="itId" required>
+            <option value="">Select Employee</option>
+            @foreach (var it in Model.Employees)
+            {
+                <option value="@it.IT_ID">@it.IT_Name</option>
+            }
+        </select>
+
+        <label>Parking Session:</label>
+        <select name="sessionId" required>
+            <option value="">Select Session</option>
+            @foreach (var s in Model.ParkingSessions)
+            {
+                <option value="@s.SessionID">@s.Display</option>
+            }
+        </select>
+
+        <button type="submit">Assign</button>
+    </form>
+
+    <hr />
+
+    <h3>Current Assignments</h3>
+    <table>
+        <tr>
+            <th>Manager</th>
+            <th>IT Support</th>
+            <th>Vehicle Plate</th>
+            <th>Check-In Time</th>
+            <th>Action</th>
+        </tr>
+        @foreach (var a in Model.Assignments)
+        {
+            <tr>
+                <td>@a.Manager_Name</td>
+                <td>@a.IT_Name</td>
+                <td>@a.NUM @a.Char</td>
+                <td>@a.Check_in.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>
+                    <form asp-controller="Manager" asp-action="DeleteAssignment" method="post" style="margin:0;">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="managerId" value="@a.ManagerID" />
+                        <input type="hidden" name="itId" value="@a.IT_ID" />
+                        <input type="hidden" name="sessionId" value="@a.SessionID" />
+                        <button type="submit">Remove</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </table>
+</div>
