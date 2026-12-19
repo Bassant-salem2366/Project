@@ -1,0 +1,104 @@
+@model ParkingSystem.Models.VehiclesPageViewModel
+@{
+    ViewData["Title"] = "Vehicles";
+}
+
+<div class="container">
+    <h2>Vehicle Management</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <p class="success-message">@TempData["Success"]</p>
+    }
+    @if (ViewBag.Error != null)
+    {
+        <p class="error-message">@ViewBag.Error</p>
+    }
+
+    @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+    {
+        <h3>Add New Vehicle</h3>
+
+        <form asp-controller="Vehicles" asp-action="Create" method="post" class="inline-form-grid">
+            @Html.AntiForgeryToken()
+
+            <div class="form-field">
+                <label asp-for="NewVehicle.NUM"></label>
+                <input asp-for="NewVehicle.NUM" type="number" required min="1" placeholder="1234" />
+                <span asp-validation-for="NewVehicle.NUM"></span>
+            </div>
+
+            <div class="form-field">
+                <label asp-for="NewVehicle.Char"></label>
+                <input asp-for="NewVehicle.Char" required maxlength="10" placeholder="ABC" />
+                <span asp-validation-for="NewVehicle.Char"></span>
+            </div>
+
+            <div class="form-field">
+                <label asp-for="NewVehicle.Type"></label>
+                <input asp-for="NewVehicle.Type" required placeholder="Sedan" />
+                <span asp-validation-for="NewVehicle.Type"></span>
+            </div>
+
+            <div class="form-field">
+                <label asp-for="NewVehicle.Color"></label>
+                <input asp-for="NewVehicle.Color" required placeholder="Black" />
+                <span asp-validation-for="NewVehicle.Color"></span>
+            </div>
+
+            <div class="form-field">
+                <label asp-for="NewVehicle.Modle"></label>
+                <input asp-for="NewVehicle.Modle" required placeholder="Corolla" />
+                <span asp-validation-for="NewVehicle.Modle"></span>
+            </div>
+
+            <div class="form-field">
+                <label asp-for="NewVehicle.Driver_ID"></label>
+                <select asp-for="NewVehicle.Driver_ID" required>
+                    <option value="">Select Owner</option>
+                    @foreach (var d in Model.Drivers)
+                    {
+                        <option value="@d.Driver_ID">@d.Driver_Name</option>
+                    }
+                </select>
+                <span asp-validation-for="NewVehicle.Driver_ID"></span>
+            </div>
+
+            <button type="submit">Add Vehicle</button>
+        </form>
+    }
+    else
+    {
+        <p class="note-message">View only: only Admin and Manager accounts can register new vehicles.</p>
+    }
+
+    <hr />
+
+    <h3>Registered Vehicles</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Plate Number</th>
+                <th>Type</th>
+                <th>Color</th>
+                <th>Model</th>
+                <th>Owner</th>
+                <th>Current Spot</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var v in Model.Vehicles)
+            {
+                <tr>
+                    <td>@v.PlateNumber</td>
+                    <td>@v.Type</td>
+                    <td>@v.Color</td>
+                    <td>@v.Modle</td>
+                    <td>@v.Driver_Name</td>
+                    <td>@(v.Spot_Num ?? "Not parked")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

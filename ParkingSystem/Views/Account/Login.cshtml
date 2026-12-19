@@ -1,0 +1,62 @@
+@model ParkingSystem.Models.AuthPageViewModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="container" style="max-width: 480px;">
+    @if (ViewBag.Error != null)
+    {
+        <p class="error-message">@ViewBag.Error</p>
+    }
+    @if (ViewBag.Success != null)
+    {
+        <p class="success-message">@ViewBag.Success</p>
+    }
+
+    <h2>Login</h2>
+
+    <form class="auth-form" asp-controller="Account" asp-action="Login" method="post">
+        @Html.AntiForgeryToken()
+
+        <label asp-for="Login.Username"></label>
+        <input asp-for="Login.Username" required />
+        <span asp-validation-for="Login.Username"></span>
+
+        <label asp-for="Login.Password"></label>
+        <input asp-for="Login.Password" type="password" required />
+        <span asp-validation-for="Login.Password"></span>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <hr />
+
+    <h2>Sign Up</h2>
+
+    <form class="auth-form" asp-controller="Account" asp-action="Signup" method="post">
+        @Html.AntiForgeryToken()
+
+        <label asp-for="Signup.FullName"></label>
+        <input asp-for="Signup.FullName" required minlength="3" />
+        <span asp-validation-for="Signup.FullName"></span>
+
+        <label asp-for="Signup.Username"></label>
+        <input asp-for="Signup.Username" required minlength="3" />
+        <span asp-validation-for="Signup.Username"></span>
+
+        <label asp-for="Signup.Password"></label>
+        <input asp-for="Signup.Password" type="password" required minlength="6" />
+        <span asp-validation-for="Signup.Password"></span>
+
+        <label asp-for="Signup.Role"></label>
+        <select asp-for="Signup.Role" required>
+            <option value="Driver">Driver</option>
+            <option value="Security">Security</option>
+            <option value="IT_Support">IT Support</option>
+            <option value="Manager">Manager</option>
+        </select>
+        <span asp-validation-for="Signup.Role"></span>
+
+        <button type="submit">Create Account</button>
+    </form>
+</div>

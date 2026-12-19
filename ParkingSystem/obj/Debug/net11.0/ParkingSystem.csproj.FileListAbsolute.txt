@@ -64,12 +64,9 @@ C:\data base\Project\ParkingSystem\obj\Debug\net11.0\rjsmrazor.dswa.cache.json
 C:\data base\Project\ParkingSystem\obj\Debug\net11.0\rjsmcshtml.dswa.cache.json
 C:\data base\Project\ParkingSystem\obj\Debug\net11.0\jsmodules\jsmodules.build.manifest.json
 C:\data base\Project\ParkingSystem\obj\Debug\net11.0\scopedcss\scopedcss.cache
-C:\data base\Project\ParkingSystem\obj\Debug\net11.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
 C:\data base\Project\ParkingSystem\obj\Debug\net11.0\scopedcss\bundle\ParkingSystem.styles.css
-C:\data base\Project\ParkingSystem\obj\Debug\net11.0\scopedcss\projectbundle\ParkingSystem.bundle.scp.css
 C:\data base\Project\ParkingSystem\obj\Debug\net11.0\compressed\frun4yjzjz-{0}-tchfgznwy8-tchfgznwy8.gz
 C:\data base\Project\ParkingSystem\obj\Debug\net11.0\compressed\uo81tbs1as-{0}-4s3c19c6at-4s3c19c6at.gz
-C:\data base\Project\ParkingSystem\obj\Debug\net11.0\compressed\p2tangew1c-{0}-gmtxue3pxl-gmtxue3pxl.gz
 C:\data base\Project\ParkingSystem\obj\Debug\net11.0\compressed\qgkvxt9dk8-{0}-61n19gt1b8-61n19gt1b8.gz
 C:\data base\Project\ParkingSystem\obj\Debug\net11.0\compressed\peco6gcgm0-{0}-xtxxf3hu2r-xtxxf3hu2r.gz
 C:\data base\Project\ParkingSystem\obj\Debug\net11.0\compressed\lpnmkyje3z-{0}-m63nr5e1wm-m63nr5e1wm.gz
@@ -133,8 +130,6 @@ C:\data base\Project\ParkingSystem\obj\Debug\net11.0\compressed\nfgsjgupm7-{0}-8
 C:\data base\Project\ParkingSystem\obj\Debug\net11.0\compressed\w4cv8qd589-{0}-mlv21k5csn-mlv21k5csn.gz
 C:\data base\Project\ParkingSystem\obj\Debug\net11.0\compressed\u6m78ls9ln-{0}-v1vy2to33n-v1vy2to33n.gz
 C:\data base\Project\ParkingSystem\obj\Debug\net11.0\compressed\037bqj2j5q-{0}-ysew0n4kjn-ysew0n4kjn.gz
-C:\data base\Project\ParkingSystem\obj\Debug\net11.0\compressed\5n3otun2lw-{0}-d4nm6km1js-d4nm6km1js.gz
-C:\data base\Project\ParkingSystem\obj\Debug\net11.0\compressed\r6jsocz8w3-{0}-d4nm6km1js-d4nm6km1js.gz
 C:\data base\Project\ParkingSystem\obj\Debug\net11.0\staticwebassets.build.json
 C:\data base\Project\ParkingSystem\obj\Debug\net11.0\staticwebassets.build.json.cache
 C:\data base\Project\ParkingSystem\obj\Debug\net11.0\staticwebassets.development.json
@@ -146,3 +141,4 @@ C:\data base\Project\ParkingSystem\obj\Debug\net11.0\refint\ParkingSystem.dll
 C:\data base\Project\ParkingSystem\obj\Debug\net11.0\ParkingSystem.pdb
 C:\data base\Project\ParkingSystem\obj\Debug\net11.0\ParkingSystem.genruntimeconfig.cache
 C:\data base\Project\ParkingSystem\obj\Debug\net11.0\ref\ParkingSystem.dll
+C:\data base\Project\ParkingSystem\obj\Debug\net11.0\compressed\p2tangew1c-{0}-kvinznjmt7-kvinznjmt7.gz

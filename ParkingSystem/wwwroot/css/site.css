@@ -1,38 +1,132 @@
-html {
-  font-size: 14px;
-}
-
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-.navbar-light .navbar-brand:focus-visible, .navbar-light .navbar-nav .nav-link:focus-visible {
-  outline: 2px solid #212529;
-  outline-offset: 2px;
-  border-radius: 2px;
-  box-shadow: none;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
-}
-
 body {
-  margin-bottom: 60px;
+    background-color: #f1f5f9;
+    font-family: Arial, sans-serif;
+    color: #102640;
+    margin: 0;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+nav {
+    background-color: #102640;
+    padding: 20px;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+nav a {
+    color: white;
+    margin-right: 20px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+.container {
+    background-color: white;
+    width: 90%;
+    margin: 30px auto;
+    padding: 20px;
+    border: 1px solid lightgray;
+    border-radius: 8px;
+}
+
+h1, h2, h3 {
+    color: #102640;
+}
+
+form {
+    margin-bottom: 20px;
+}
+
+input, select {
+    padding: 10px;
+    margin: 5px;
+    border: 1px solid gray;
+    border-radius: 4px;
+}
+
+button {
+    background-color: #102640;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid lightgray;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #102640;
+    color: white;
+}
+
+.auth-form label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.auth-form input, .auth-form select {
+    display: block;
+    width: 95%;
+    margin: 5px 0 8px 0;
+}
+
+.available {
+    color: green;
+}
+
+.occupied {
+    color: red;
+}
+
+.error-message,
+.field-validation-error,
+.validation-summary-errors {
+    color: #b91c1c;
+    display: block;
+    margin: 4px 0 8px 0;
+    font-size: 0.95em;
+}
+
+.success-message {
+    color: #15803d;
+    font-weight: bold;
+    margin: 8px 0;
+}
+
+.note-message {
+    color: #475569;
+    font-style: italic;
+}
+
+.inline-form-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: flex-end;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-field label {
+    font-weight: bold;
+    margin-left: 5px;
 }

@@ -1,0 +1,64 @@
+@model ParkingSystem.Models.AccountPageViewModel
+@{
+    ViewData["Title"] = "My Account";
+}
+
+<div class="container" style="max-width: 520px;">
+    <h2>My Account</h2>
+
+    <p><strong>Name:</strong> @Model.FullName</p>
+    <p><strong>Username:</strong> @Model.Username</p>
+    <p><strong>Role:</strong> @Model.Role</p>
+
+    @if (ViewBag.Error != null)
+    {
+        <p class="error-message">@ViewBag.Error</p>
+    }
+    @if (ViewBag.Success != null)
+    {
+        <p class="success-message">@ViewBag.Success</p>
+    }
+
+    <hr />
+
+    <h3>Change Password</h3>
+
+    <form class="auth-form" asp-controller="Account" asp-action="ChangePassword" method="post">
+        @Html.AntiForgeryToken()
+
+        <label asp-for="ChangePassword.CurrentPassword"></label>
+        <input asp-for="ChangePassword.CurrentPassword" type="password" required />
+        <span asp-validation-for="ChangePassword.CurrentPassword"></span>
+
+        <label asp-for="ChangePassword.NewPassword"></label>
+        <input asp-for="ChangePassword.NewPassword" type="password" required minlength="6" />
+        <span asp-validation-for="ChangePassword.NewPassword"></span>
+
+        <button type="submit">Update Password</button>
+    </form>
+
+    @if (User.IsInRole("Admin"))
+    {
+        <hr />
+
+        <h3>Create Another Admin</h3>
+
+        <form class="auth-form" asp-controller="Account" asp-action="CreateAdmin" method="post">
+            @Html.AntiForgeryToken()
+
+            <label asp-for="CreateAdmin.FullName"></label>
+            <input asp-for="CreateAdmin.FullName" required minlength="3" />
+            <span asp-validation-for="CreateAdmin.FullName"></span>
+
+            <label asp-for="CreateAdmin.Username"></label>
+            <input asp-for="CreateAdmin.Username" required minlength="3" />
+            <span asp-validation-for="CreateAdmin.Username"></span>
+
+            <label asp-for="CreateAdmin.Password"></label>
+            <input asp-for="CreateAdmin.Password" type="password" required minlength="6" />
+            <span asp-validation-for="CreateAdmin.Password"></span>
+
+            <button type="submit">Create Admin</button>
+        </form>
+    }
+</div>

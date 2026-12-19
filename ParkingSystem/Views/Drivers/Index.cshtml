@@ -1,0 +1,66 @@
+@model ParkingSystem.Models.DriversPageViewModel
+@{
+    ViewData["Title"] = "Drivers";
+}
+
+<div class="container">
+    <h2>Driver Management</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <p class="success-message">@TempData["Success"]</p>
+    }
+    @if (ViewBag.Error != null)
+    {
+        <p class="error-message">@ViewBag.Error</p>
+    }
+
+    @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+    {
+        <h3>Add New Driver</h3>
+
+        <form asp-controller="Drivers" asp-action="Create" method="post" class="inline-form-grid">
+            @Html.AntiForgeryToken()
+
+            <div class="form-field">
+                <label asp-for="NewDriver.Driver_Name"></label>
+                <input asp-for="NewDriver.Driver_Name" required minlength="3" placeholder="Full Name" />
+                <span asp-validation-for="NewDriver.Driver_Name"></span>
+            </div>
+
+            <div class="form-field">
+                <label asp-for="NewDriver.Phone_Num"></label>
+                <input asp-for="NewDriver.Phone_Num" required pattern="[0-9]{11}" placeholder="01012345678" />
+                <span asp-validation-for="NewDriver.Phone_Num"></span>
+            </div>
+
+            <button type="submit">Add Driver</button>
+        </form>
+    }
+    else
+    {
+        <p class="note-message">View only: only Admin and Manager accounts can register new drivers.</p>
+    }
+
+    <hr />
+
+    <h3>Registered Drivers</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Driver Name</th>
+                <th>Phone Numbers</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var d in Model.Drivers)
+            {
+                <tr>
+                    <td>@d.Driver_Name</td>
+                    <td>@d.PhoneNumbers</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
