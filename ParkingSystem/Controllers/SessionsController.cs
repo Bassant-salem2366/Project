@@ -1,10 +1,12 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
 using ParkingSystem.Data;
 using ParkingSystem.Models;
 
 namespace ParkingSystem.Controllers
 {
+    [Authorize(Roles = "Admin,Manager,Security")]
     public class SessionsController : Controller
     {
         private readonly SqlConnectionFactory _connectionFactory;

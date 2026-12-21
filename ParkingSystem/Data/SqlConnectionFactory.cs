@@ -8,8 +8,8 @@ namespace ParkingSystem.Data
 
         public SqlConnectionFactory(IConfiguration configuration)
         {
-            _connectionString = configuration.GetConnectionString("ParkingDb")
-                ?? throw new InvalidOperationException("Connection string 'ParkingDb' not found in appsettings.json.");
+            _connectionString = configuration.GetConnectionString("DefaultConnection")
+                ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found in appsettings.json.");
         }
 
         public SqlConnection CreateConnection()
