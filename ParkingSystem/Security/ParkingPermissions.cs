@@ -1,6 +1,6 @@
 using System.Security.Claims;
 
-namespace ParkingSystem.Security;
+namespace ParkingSystem.AccessControl;
 
 public static class ParkingPermissions
 {

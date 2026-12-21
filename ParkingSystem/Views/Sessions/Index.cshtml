@@ -1,0 +1,123 @@
+﻿@model ParkingSystem.Models.SessionsViewModel
+@{
+    ViewData["Title"] = "Parking Sessions";
+}
+
+<div class="container">
+    @if (TempData["Error"] != null)
+    {
+        <p class="error-message">@TempData["Error"]</p>
+    }
+    @if (TempData["Success"] != null)
+    {
+        <p class="available">@TempData["Success"]</p>
+    }
+
+    <h2>Parking Availability</h2>
+    <table>
+        <tr>
+            <th>Spot Number</th>
+            <th>Location</th>
+            <th>Status</th>
+        </tr>
+        @foreach (var sp in Model.AvailableSpots)
+        {
+            <tr>
+                <td>@sp.Spot_Num</td>
+                <td>@sp.Spot_Location</td>
+                <td class="available">Available</td>
+            </tr>
+        }
+    </table>
+    @if (!Model.AvailableSpots.Any())
+    {
+        <p>No available parking spots.</p>
+    }
+
+    <hr />
+
+    <h2>Vehicle Check-In</h2>
+    <form asp-controller="Sessions" asp-action="CheckIn" method="post">
+        @Html.AntiForgeryToken()
+
+        <label>Vehicle:</label>
+        <select name="plate" required>
+            <option value="">Select Vehicle</option>
+            @foreach (var v in Model.UnparkedVehicles)
+            {
+                <option value="@v.Value">@v.Display</option>
+            }
+        </select>
+
+        <label>Parking Spot:</label>
+        <select name="spotNum" required>
+            <option value="">Select Available Spot</option>
+            @foreach (var sp in Model.AvailableSpots)
+            {
+                <option value="@sp.Spot_Num">@sp.Spot_Num - @sp.Spot_Location</option>
+            }
+        </select>
+
+        <label>Hourly Rate:</label>
+        <input type="number" name="rate" value="20" min="1" max="10000" step="0.5" required />
+
+        <button type="submit">Check In</button>
+    </form>
+
+    <hr />
+
+    <h2>Active Parking Sessions</h2>
+    <table>
+        <tr>
+            <th>Plate Number</th>
+            <th>Driver</th>
+            <th>Parking Spot</th>
+            <th>Check-In Time</th>
+            <th>Hourly Rate</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+        @foreach (var s in Model.ActiveSessions)
+        {
+            <tr>
+                <td>@s.PlateNumber</td>
+                <td>@s.Driver_Name</td>
+                <td>@s.Spot_Num - @s.Spot_Location</td>
+                <td>@s.Check_in.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>@s.Rate.ToString("0.00")</td>
+                <td class="occupied">Occupied</td>
+                <td>
+                    <form asp-controller="Sessions" asp-action="CheckOut" asp-route-id="@s.SessionID" method="post" style="margin:0;">
+                        @Html.AntiForgeryToken()
+                        <button type="submit">Check Out</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </table>
+
+    <hr />
+
+    <h2>Completed Sessions</h2>
+    <table>
+        <tr>
+            <th>Plate Number</th>
+            <th>Driver</th>
+            <th>Check-In</th>
+            <th>Check-Out</th>
+            <th>Duration (Hours)</th>
+            <th>Total Fee</th>
+        </tr>
+        @foreach (var c in Model.CompletedSessions)
+        {
+            <tr>
+                <td>@c.PlateNumber</td>
+                <td>@c.Driver_Name</td>
+                <td>@c.Check_in.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>@c.Check_out?.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>@c.Duration?.ToString("0.00")</td>
+                <td>@c.TotalFee?.ToString("0.00")</td>
+            </tr>
+        }
+    </table>
+</div>

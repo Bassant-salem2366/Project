@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
 using ParkingSystem.Models;
-using ParkingSystem.Security;
+using ParkingSystem.AccessControl;
 
 namespace ParkingSystem.Controllers;
 

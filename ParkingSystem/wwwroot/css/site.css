@@ -1,126 +1,90 @@
-/* General Layout */
-
-html {
-    font-size: 14px;
-    position: relative;
-    min-height: 100%;
-}
-
 body {
     background-color: #f1f5f9;
     font-family: Arial, sans-serif;
     color: #102640;
-    margin-bottom: 60px;
+    margin: 0;
 }
 
-@media (min-width: 768px) {
-    html {
-        font-size: 16px;
-    }
-}
-
-/* Navigation */
-
-.parking-navbar {
+nav {
     background-color: #102640;
-    padding: 15px;
+    padding: 20px;
 }
 
-.parking-navbar .navbar-brand {
+nav a {
     color: white;
+    margin-right: 20px;
+    text-decoration: none;
     font-weight: bold;
-    font-size: 22px;
 }
 
-.parking-navbar .nav-link {
-    color: white;
-    margin-right: 12px;
+nav a:hover {
+    text-decoration: underline;
 }
 
-.parking-navbar .nav-link:hover {
-    color: #93c5fd;
-}
-
-/* Main Content */
-
-main > .container {
+.container {
     background-color: white;
-    padding: 25px;
-    border: 1px solid #d5dde6;
-    border-radius: 10px;
+    width: 90%;
+    margin: 30px auto;
+    padding: 20px;
+    border: 1px solid lightgray;
+    border-radius: 8px;
 }
 
-/* Headings */
-
-h1, h2, h3, h4 {
+h1, h2, h3 {
     color: #102640;
 }
 
-/* Tables */
-
-.table {
-    --bs-table-border-color: #d5dde6;
+form {
+    margin-bottom: 20px;
 }
 
-.table-dark {
-    --bs-table-bg: #102640;
-    --bs-table-color: #ffffff;
-}
-
-.table th,
-.table td {
-    padding: 12px;
-    vertical-align: middle;
-}
-
-/* Forms */
-
-.form-select,
-.form-control {
+input, select {
     padding: 10px;
-    border-radius: 6px;
+    margin: 5px;
+    border: 1px solid gray;
+    border-radius: 4px;
 }
 
-.form-label {
-    font-weight: 500;
-    color: #102640;
+button {
+    background-color: #102640;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
 }
 
-/* Buttons */
-
-.btn-primary {
-    --bs-btn-bg: #102640;
-    --bs-btn-border-color: #102640;
-    --bs-btn-hover-bg: #1d4165;
-    --bs-btn-hover-border-color: #1d4165;
-    --bs-btn-active-bg: #1d4165;
-    --bs-btn-active-border-color: #1d4165;
+button:hover {
+    opacity: 0.9;
 }
 
-/* Focus */
-
-.btn:focus,
-.btn:active:focus,
-.btn-link.nav-link:focus,
-.form-control:focus,
-.form-check-input:focus,
-.form-select:focus {
-    box-shadow: 0 0 0 0.1rem white,
-                0 0 0 0.25rem #258cfb;
+table {
+    width: 100%;
+    border-collapse: collapse;
 }
 
-.form-floating > .form-control-plaintext::placeholder,
-.form-floating > .form-control::placeholder {
-    color: var(--bs-secondary-color);
-    text-align: end;
+th, td {
+    border: 1px solid lightgray;
+    padding: 12px;
+    text-align: left;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder,
-.form-floating > .form-control:focus::placeholder {
-    text-align: start;
+th {
+    background-color: #102640;
+    color: white;
 }
 
-/* Status Colors */
+.auth-form label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.auth-form input, .auth-form select {
+    display: block;
+    width: 95%;
+    margin: 5px 0 8px 0;
+}
 
 .available {
     color: green;
@@ -130,25 +94,39 @@ h1, h2, h3, h4 {
     color: red;
 }
 
-.error-message {
-    color: red;
+.error-message,
+.field-validation-error,
+.validation-summary-errors {
+    color: #b91c1c;
+    display: block;
+    margin: 4px 0 8px 0;
+    font-size: 0.95em;
 }
 
-/* Footer */
-
-footer {
-    background-color: white;
+.success-message {
+    color: #15803d;
+    font-weight: bold;
+    margin: 8px 0;
 }
 
-/* Responsive Design */
+.note-message {
+    color: #475569;
+    font-style: italic;
+}
 
-@media (max-width: 576px) {
+.inline-form-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: flex-end;
+}
 
-    main > .container {
-        padding: 15px;
-    }
+.form-field {
+    display: flex;
+    flex-direction: column;
+}
 
-    .parking-navbar .navbar-brand {
-        font-size: 18px;
-    }
+.form-field label {
+    font-weight: bold;
+    margin-left: 5px;
 }

@@ -6,7 +6,7 @@
     bool databaseAvailable = ViewBag.DatabaseError == null;
 
     bool canAssign = databaseAvailable
-        && ParkingSystem.Security.ParkingPermissions.CanAssignDevice(User)
+        && ParkingSystem.AccessControl.ParkingPermissions.CanAssignDevice(User)
         && Model.DeviceOptions.Any()
         && Model.VehicleOptions.Any()
         && Model.SpotOptions.Any();
