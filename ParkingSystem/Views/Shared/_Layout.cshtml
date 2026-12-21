@@ -4,12 +4,40 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Parking System</title>
+    
+    @{
+        var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+        bool habibaPage = controller == "Devices" ||
+                          controller == "Maintenance" ||
+                          controller == "Reports";
+    }
+    @if (habibaPage)
+    {
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    }
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @if (habibaPage)
+    {
+        <link rel="stylesheet" href="~/css/habiba.css" asp-append-version="true" />
+    }
 </head>
 <body>
     <nav>
         @if (User.Identity?.IsAuthenticated == true)
         {
+            
+            @if (ParkingSystem.AccessControl.ParkingPermissions.CanViewDevices(User))
+            {
+                <a asp-controller="Devices" asp-action="Index">Devices</a>
+            }
+            @if (ParkingSystem.AccessControl.ParkingPermissions.CanViewMaintenance(User))
+            {
+                <a asp-controller="Maintenance" asp-action="Index">Maintenance</a>
+            }
+            @if (ParkingSystem.AccessControl.ParkingPermissions.CanViewReports(User))
+            {
+                <a asp-controller="Reports" asp-action="Index">Reports</a>
+            }
             <a asp-controller="Drivers" asp-action="Index">Drivers</a>
             <a asp-controller="Vehicles" asp-action="Index">Vehicles</a>
             <a asp-controller="Account" asp-action="Index">Account</a>

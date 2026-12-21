@@ -1,0 +1,191 @@
+@model ParkingSystem.Models.DeviceMonitoringViewModel
+
+@{
+    ViewData["Title"] = "Device Monitoring";
+
+    bool databaseAvailable = ViewBag.DatabaseError == null;
+
+    bool canAssign = databaseAvailable
+        && ParkingSystem.AccessControl.ParkingPermissions.CanAssignDevice(User)
+        && Model.DeviceOptions.Any()
+        && Model.VehicleOptions.Any()
+        && Model.SpotOptions.Any();
+}
+
+<div class="container mt-4">
+
+    <h1>Device Monitoring</h1>
+
+    @if (ViewBag.DatabaseError != null)
+    {
+        <div class="alert alert-danger">
+            @ViewBag.DatabaseError
+        </div>
+    }
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <!-- Registered Devices -->
+
+    <h3 class="mt-4">Registered Devices</h3>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Device ID</th>
+                    <th>Device Kind</th>
+                    <th>Device Spot</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var device in Model.Devices)
+                {
+                    <tr>
+                        <td>@device.DeviceID</td>
+                        <td>@device.DeviceKind</td>
+                        <td>@device.DeviceSpot</td>
+                    </tr>
+                }
+            </tbody>
+
+        </table>
+    </div>
+
+    @if (databaseAvailable && !Model.Devices.Any())
+    {
+        <p>No devices found.</p>
+    }
+
+    <!-- Assign Monitoring Device -->
+
+    <h3 class="mt-4">Assign Monitoring Device</h3>
+
+    @if (User.Identity?.IsAuthenticated != true)
+    {
+        <p class="text-muted">
+            Sign in to assign monitoring devices.
+        </p>
+    }
+
+    <form asp-controller="Devices"
+          asp-action="Assign"
+          asp-antiforgery="true"
+          method="post">
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger"></div>
+
+        <fieldset disabled="@(!canAssign)">
+
+            <div class="mb-3">
+
+                <label class="form-label">Device</label>
+
+                <select asp-for="Assignment.DeviceID"
+                        asp-items="Model.DeviceOptions"
+                        class="form-select">
+
+                    <option value="">Select Device</option>
+
+                </select>
+
+                <span asp-validation-for="Assignment.DeviceID"
+                      class="text-danger"></span>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">Vehicle</label>
+
+                <select asp-for="Assignment.VehicleKey"
+                        asp-items="Model.VehicleOptions"
+                        class="form-select">
+
+                    <option value="">Select Vehicle</option>
+
+                </select>
+
+                <span asp-validation-for="Assignment.VehicleKey"
+                      class="text-danger"></span>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">Parking Spot</label>
+
+                <select asp-for="Assignment.SpotNum"
+                        asp-items="Model.SpotOptions"
+                        class="form-select">
+
+                    <option value="">Select Parking Spot</option>
+
+                </select>
+
+                <span asp-validation-for="Assignment.SpotNum"
+                      class="text-danger"></span>
+
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Assign Device
+            </button>
+
+        </fieldset>
+
+    </form>
+
+    <!-- Existing Assignments -->
+
+    <h3 class="mt-5">Monitored Vehicles and Spots</h3>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Device ID</th>
+                    <th>Device Kind</th>
+                    <th>Device Location</th>
+                    <th>Vehicle Plate</th>
+                    <th>Parking Spot</th>
+                    <th>Spot Location</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var item in Model.Assignments)
+                {
+                    <tr>
+                        <td>@item.DeviceID</td>
+                        <td>@item.DeviceKind</td>
+                        <td>@item.DeviceSpot</td>
+                        <td>@item.PlateNum @item.PlateChar</td>
+                        <td>@item.SpotNum</td>
+                        <td>@item.SpotLocation</td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    @if (databaseAvailable && !Model.Assignments.Any())
+    {
+        <p>No monitoring assignments found.</p>
+    }
+
+</div>
