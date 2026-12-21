@@ -40,6 +40,16 @@
             }
             <a asp-controller="Drivers" asp-action="Index">Drivers</a>
             <a asp-controller="Vehicles" asp-action="Index">Vehicles</a>
+            
+            @if (User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("Security"))
+            {
+                <a asp-controller="Sessions" asp-action="Index">Sessions</a>
+                <a asp-controller="Security" asp-action="Index">Security</a>
+            }
+            @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+            {
+                <a asp-controller="Manager" asp-action="Index">Manager</a>
+            }
             <a asp-controller="Account" asp-action="Index">Account</a>
             <a asp-controller="Account" asp-action="Logout">Logout</a>
         }

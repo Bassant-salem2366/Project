@@ -3,6 +3,7 @@
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<ParkingSystem.Data.SqlConnectionFactory>();
 
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(options =>

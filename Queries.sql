@@ -229,3 +229,33 @@ FROM SECURITY
 GROUP BY [Day]
 ORDER BY Guards_Scheduled DESC;
 GO
+
+-- Final C# operations
+-- Parameters are supplied by the application.
+
+INSERT INTO MAINTENANCE (IT_ID, DeviceID)
+VALUES (@employee, @device);
+
+INSERT INTO MONITORED_BY (NUM, [Char], Spot_Num, DeviceID)
+SELECT @number, @letters, Spot_Num, @device
+FROM PARKING_SPOT
+WHERE CONVERT(VARCHAR(15), Spot_Num) = @spot;
+
+INSERT INTO MANAGE (ManagerID, IT_ID, SessionID)
+VALUES (@mId, @itId, @sId);
+
+DELETE FROM MANAGE
+WHERE ManagerID = @mId
+AND IT_ID = @itId
+AND SessionID = @sId;
+
+UPDATE SECURITY
+SET Security_sec = @sec, [Day] = @day, [Time] = @time
+WHERE Security_ID = @id;
+
+SELECT Spot_Location,
+       COUNT(*) AS TotalSpots,
+       SUM(CASE WHEN Status = 'Available' THEN 1 ELSE 0 END) AS AvailableSpots,
+       SUM(CASE WHEN Status = 'Occupied' THEN 1 ELSE 0 END) AS OccupiedSpots
+FROM PARKING_SPOT
+GROUP BY Spot_Location;
