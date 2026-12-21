@@ -133,7 +133,7 @@ public class ReportsController : Controller
             using var reader =
                 await command.ExecuteReaderAsync();
 
-            // Statistical Reports
+
 
             while (await reader.ReadAsync())
             {
@@ -149,7 +149,7 @@ public class ReportsController : Controller
                 });
             }
 
-            // Completed Sessions
+
 
             await reader.NextResultAsync();
 
@@ -172,7 +172,7 @@ public class ReportsController : Controller
                 });
             }
 
-            // Managerial Reports
+
 
             await reader.NextResultAsync();
 

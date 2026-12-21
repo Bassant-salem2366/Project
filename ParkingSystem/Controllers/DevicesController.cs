@@ -102,7 +102,7 @@ public class DevicesController : Controller
             using var reader =
                 await command.ExecuteReaderAsync();
 
-            // Registered devices
+
             while (await reader.ReadAsync())
             {
                 var device = new Device
@@ -123,7 +123,7 @@ public class DevicesController : Controller
                 });
             }
 
-            // Vehicle options
+
             await reader.NextResultAsync();
 
             while (await reader.ReadAsync())
@@ -138,7 +138,7 @@ public class DevicesController : Controller
                 });
             }
 
-            // Parking spot options
+
             await reader.NextResultAsync();
 
             while (await reader.ReadAsync())
@@ -155,7 +155,7 @@ public class DevicesController : Controller
                 });
             }
 
-            // Existing monitoring assignments
+
             await reader.NextResultAsync();
 
             while (await reader.ReadAsync())
@@ -195,7 +195,7 @@ public class DevicesController : Controller
     public async Task<IActionResult> Assign(
         [Bind(Prefix = "Assignment")] DeviceAssignmentInput input)
     {
-        // Block unauthenticated database changes.
+
         if (User.Identity?.IsAuthenticated != true)
         {
             return Unauthorized();

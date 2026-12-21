@@ -98,7 +98,7 @@ public class MaintenanceController : Controller
             using var reader =
                 await command.ExecuteReaderAsync();
 
-            // IT Support Team
+
             while (await reader.ReadAsync())
             {
                 var employee = new ITSupportEmployee
@@ -122,7 +122,7 @@ public class MaintenanceController : Controller
                 });
             }
 
-            // Devices
+
             await reader.NextResultAsync();
 
             while (await reader.ReadAsync())
@@ -143,7 +143,7 @@ public class MaintenanceController : Controller
                 });
             }
 
-            // Maintenance Assignments
+
             await reader.NextResultAsync();
 
             while (await reader.ReadAsync())
